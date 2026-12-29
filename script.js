@@ -2,49 +2,70 @@
    MTF — edit these to update the site
    ===================================================== */
 const CONFIG = {
-  email: "your-email@example.com",                    // TODO: your contact email
-  instagram: "https://www.instagram.com/morethanfilmsmtf?evlk=MXBweWRwb3FuNHB6Yw==",            // TODO: your Instagram profile
+  email: "",  // TODO: contact email. While this is empty, "Get in touch" opens Instagram instead.
+  instagram: "https://www.instagram.com/morethanfilmsmtf",
   timezone: "Asia/Kolkata",
 };
 
-// type: "yt" (YouTube id) or "ig" (Instagram reel id)
+// type: "ig" marks an Instagram reel; everything else is a YouTube id.
+// featured: shown on the home page as well as the portfolio page.
+// kind: "music", "brand", or both.
 const VIDEOS = [
-  { type: "yt", id: "2MomCbsf2Rc", title: "Art Samajh Aata Nahi | IKKA | Sez on the Beat", by: "Ikka" },
-  { type: "yt", id: "9IGWFpBpHWY", title: "Shor | Vichaar x Sez on the Beat", by: "Vichaar Music" },
-  { type: "yt", id: "NS9C13SOfuk", title: "RATAN TATA | Flyboy S & Wamp", by: "Flyboy S" },
-  { type: "yt", id: "t3s51m5i0lw", title: "HOMEH - SAMA | Official Video", by: "NorthWest Music" },
-  { type: "yt", id: "1IJ3tD-Iils", title: "Young Aytee - 2026 Flow | Official Music Video", by: "Young Aytee" },
-  { type: "yt", id: "e0F-du2hKC4", title: "SMKALC | Suno Mujhe Kahin Aur Le Chalo", by: "Sense - Mai Qala · Svatantra Records" },
-  { type: "yt", id: "g6jL-W_wUoE", title: "BLOW UP | Vichaar", by: "Vichaar Music" },
-  { type: "yt", id: "0QkD-KnDY58", title: "Laying Low | Vichaar", by: "Vichaar Music" },
-  { type: "yt", id: "TApgcyhLpkY", title: "HOMEFOIL | Mother's Day Film", by: "Homefoil · Brand Film" },
-  { type: "ig", id: "DRj68aTiTG-", title: "Jubin Nautiyal | Instagram Reel", by: "Jubin Nautiyal" },
+  { id: "gzkkE-wQGSY", featured: true, kind: "music", title: "Enigma 2 Icon", by: "Ikka, Sez on the Beat" },
+  { id: "i8GxFcE-1XE", featured: true, kind: "music", title: "Aabhaari Hoon", by: "Vichaar" },
+  { id: "0SqNxWSdX94", featured: true, kind: "music", title: "Sab Set Hai", by: "Raga x Panther" },
+  { id: "U7AdDdqJWUg", featured: true, kind: "music", title: "Marz", by: "Abir · T-Series" },
+  { id: "4h5TjHP_ZMs", featured: true, kind: "music", title: "Ben 10", by: "Flyboy S ft. Boyblanck" },
+  { id: "ctJmboUzD9o", featured: true, kind: "music", title: "Mudda", by: "Yung Sammy ft. Seedhe Maut · Desi Trill" },
+  { id: "yKy3Vzn8mek", featured: true, kind: "music", title: "Ghost", by: "Young Aytee x Ikka" },
+  { id: "zORpq5D_FbI", featured: true, kind: "music brand", title: "India Leads The World", by: "UPES" },
+  { id: "C8TqGcWpWok", featured: true, kind: "music", title: "Mr. Rambo", by: "Yung Sammy · Desi Trill" },
+  { id: "g6jL-W_wUoE", featured: true, kind: "music", title: "Blow Up", by: "Vichaar" },
+  { id: "H_mvN6jMvhQ", featured: true, kind: "music", title: "Kato", by: "Deepa Kaler" },
+  { id: "wHB-ohWbs1k", featured: true, kind: "music", title: "Filam", by: "Raga x Siyaahi x izer x Akbr x Rakht" },
+  { id: "zQUnZPSDm6c", featured: true, kind: "music", title: "Hua", by: "Jubin Nautiyal" },
+
+  { id: "BdQ7PKhbJ2M", kind: "music", title: "Dard-E-Dil", by: "Panther · Sony Music India" },
+  { id: "NNwZnzrzj6E", kind: "music", title: "Road Rash", by: "Vichaar ft. Chauhan G" },
+  { id: "Mji5cPEaqQA", kind: "music", title: "Bairiya", by: "Kushagra · UR Debut" },
+  { id: "6XGPA8iGC9Y", kind: "music", title: "Desi Trill (Remix)", by: "DJ Lyan ft. Chip, Malkit Singh & Yung Sammy" },
+  { id: "30QNzAMrenE", kind: "music", title: "Mehndi", by: "MEMBA x Tisoki x Yung Sammy" },
+  { id: "8iT6Uo8XOIs", kind: "music", title: "Ambitions", by: "Tansen x Urban Poet" },
+  { id: "1UFQA0_fzeY", kind: "music", title: "Heavy", by: "Yung Sammy ft. Boyblanck, BBB & Urban Poet" },
+  { id: "ERFhtBHVZas", kind: "music", title: "Battak", by: "Flyboy S ft. Raga" },
+  { id: "eCwQ_nS7ZS0", kind: "music", title: "G Class", by: "Yung Sammy ft. Urban Poet" },
+  { id: "J5LXoaIlVas", kind: "music", title: "Diwali", by: "Aditya Bhardwaj" },
+  { id: "MnFbC3hKp9E", kind: "music", title: "Don't Reckon", by: "Young Aytee" },
+  { id: "NIHqBfGw3SU", kind: "music", title: "Lassi", by: "Ridi" },
+  { id: "9IGWFpBpHWY", kind: "music", title: "Shor", by: "Vichaar x Sez on the Beat" },
+  { id: "0QkD-KnDY58", kind: "music", title: "Laying Low", by: "Vichaar" },
+  { id: "t3s51m5i0lw", kind: "music", title: "Homeh", by: "Sama · NorthWest Music" },
+  { id: "lRmbJGeBECo", kind: "music", title: "War Ready", by: "Ra Zha" },
+  { id: "udNYdM3EwSA", kind: "music", title: "Infamous", by: "Ra Zha" },
+  { id: "vih5jaxj8FY", kind: "music", title: "Mila Tu", by: "Apoorvv · T-Series" },
+  { id: "OzgWr19PQ-M", kind: "music", title: "Musafir", by: "Kaustav Mahapatra · T-Series" },
+  { id: "wovJdbMKq-Q", kind: "music", title: "Tu Chahiye", by: "Abir · T-Series" },
+  { id: "qJWysCaxZyo", kind: "music", title: "Shiv Kailasho Ke Vasi", by: "Jubin Nautiyal · T-Series" },
+  { id: "UIiXTvd0sSI", kind: "music", title: "Chatkan", by: "Raga x Akbr x izer" },
+  { id: "uz9AH1bzrOU", kind: "music", title: "Ishqa", by: "Parth Srivastava · T-Series" },
+  { id: "98XRiWTTBrM", kind: "music", title: "Zaalma", by: "Deepa Kaler" },
+  { id: "3e0L7EheGUw", kind: "music", title: "Mujhe Pyaar", by: "PHO x Lambo Drive x Mendus" },
+  { id: "dzW5AXsQebo", kind: "music", title: "Tap Out", by: "PHO x Lambo Drive" },
+  { id: "2Ci018ZZ8M4", kind: "music", title: "Humdum Mere", by: "Garvit-Priyansh · T-Series" },
+  { id: "pIcaB6MsmdA", kind: "music", title: "Ek Naya Dil", by: "MYNK · T-Series" },
+  { id: "Uk64WCqW6j4", kind: "brand", title: "Meet the Experts: Rahul Nainwal", by: "UPES" },
+  { id: "xsVyxYHTes4", kind: "brand", title: "Meet the Experts: Phani Tetali", by: "UPES" },
+  { id: "Ux4O7tTEP38", kind: "brand", title: "Meet the Experts: Dr. Ram Sharma", by: "UPES" },
+  { id: "HfH15PbfD9Y", kind: "brand", title: "Meet the Experts: Dr. Padma Venkat", by: "UPES" },
+  { id: "4We4eTX5kvs", kind: "brand", title: "Resilience and Leadership", by: "UPES" },
+  { id: "TApgcyhLpkY", kind: "brand", title: "Mother's Day Film", by: "Homefoil" },
+
+  { id: "2MomCbsf2Rc", kind: "music", title: "Art Samajh Aata Nahi", by: "Ikka, Sez on the Beat" },
+  { id: "NS9C13SOfuk", kind: "music", title: "Ratan Tata", by: "Flyboy S & Wamp" },
+  { id: "1IJ3tD-Iils", kind: "music", title: "2026 Flow", by: "Young Aytee" },
+  { id: "e0F-du2hKC4", kind: "music", title: "Suno Mujhe Kahin Aur Le Chalo", by: "Sense - Mai Qala" },
+  { type: "ig", id: "DRj68aTiTG-", kind: "music", title: "Khoobsurat (Reel)", by: "Jubin Nautiyal" },
 ];
-
-// On-set photos, in wall order. Every row is 2 landscape + 1 portrait ("tall"),
-// so keep that mix when swapping photos and the rows stay flush.
-// "wide" = the one that fills the full width on phones (must be first or last in its row).
-const PHOTOS = [
-  { n: 9, tall: true, alt: "Crew and camera on a stony riverbed at sunset, mountains behind" },
-  { n: 3, alt: "Green screen setup inside a black studio" },
-  { n: 10, wide: true, alt: "Warm window light falling across a studio set" },
-
-  { n: 6, wide: true, alt: "Crew under a blue key light in a period room" },
-  { n: 15, tall: true, alt: "Stage draped in red cloth with a drum kit and camera" },
-  { n: 5, alt: "Two-person interview lit with softboxes" },
-
-  { n: 8, wide: true, alt: "Lighting a painted backdrop in an old indoor court, seen from above" },
-  { n: 1, alt: "Crew working on a riverbed below a forested hill" },
-  { n: 14, tall: true, alt: "Night shoot by a pool under a clouded moon" },
-
-  { n: 11, tall: true, alt: "Camera operator framing a bedroom scene" },
-  { n: 13, alt: "Cast and crew packed around a leather sofa" },
-  { n: 2, wide: true, alt: "Boom operator and crew filming in a sunlit living room" },
-
-  { n: 4, alt: "Crew around a pool with palm trees at dusk" },
-  { n: 16, tall: true, alt: "Jeep and crew in a green clearing at the edge of a forest" },
-  { n: 12, wide: true, alt: "Setting up inside a large green warehouse" },
-].map((p) => ({ ...p, src: `assets/${p.n}.jpeg` }));
 
 /* ---------- clock ---------- */
 const clockEl = document.getElementById("clock");
@@ -56,9 +77,14 @@ tick();
 setInterval(tick, 1000);
 
 /* ---------- links ---------- */
-document.getElementById("mailLink").href = `mailto:${CONFIG.email}`;
-document.getElementById("instaLink").href = CONFIG.instagram;
-document.getElementById("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-instagram]").forEach((a) => (a.href = CONFIG.instagram));
+document.querySelectorAll("[data-contact]").forEach((a) => {
+  if (CONFIG.email) { a.href = `mailto:${CONFIG.email}`; return; }
+  a.href = CONFIG.instagram;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
 /* ---------- menu ---------- */
 const menuBtn = document.getElementById("menuBtn");
@@ -71,60 +97,66 @@ const setMenu = (open) => {
 menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
 document.querySelectorAll(".menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
-/* ---------- portfolio grid ---------- */
+/* ---------- video grids ---------- */
 // Not every video has the HD thumbnail. YouTube answers with a 120px grey placeholder
 // that still counts as "loaded", so check the size and step down until a real one arrives.
-const THUMBS = ["maxresdefault", "sddefault", "hqdefault"];
-const ytThumb = (id, size = 0) => `https://i.ytimg.com/vi/${id}/${THUMBS[size]}.jpg`;
-function thumbFallback(img, id) {
+const ytThumb = (id, name) => `https://i.ytimg.com/vi/${id}/${name}.jpg`;
+function thumbFallback(img, id, names) {
   let size = 0;
-  const next = () => { if (++size < THUMBS.length) img.src = ytThumb(id, size); };
+  const next = () => { if (++size < names.length) img.src = ytThumb(id, names[size]); };
   img.addEventListener("error", next);
   img.addEventListener("load", () => { if (img.naturalWidth <= 120) next(); });
 }
-const grid = document.getElementById("grid");
-
-VIDEOS.forEach((v, i) => {
+function videoCard(v, compact) {
+  const names = compact ? ["sddefault", "hqdefault"] : ["maxresdefault", "sddefault", "hqdefault"];
   const card = document.createElement("article");
   card.className = "card reveal";
+  card.dataset.kind = v.kind;
   const media =
-    v.type === "yt"
-      ? `<img src="${ytThumb(v.id)}" alt="${v.title}" loading="lazy">`
-      : `<div class="ig-thumb"><div><b>WATCH<br>THE REEL</b><small>ON INSTAGRAM</small></div></div>`;
+    v.type === "ig"
+      ? `<div class="ig-thumb">INSTAGRAM REEL</div>`
+      : `<img src="${ytThumb(v.id, names[0])}" alt="" loading="lazy">`;
   card.innerHTML = `
-    <div class="thumb">
-      ${media}
-      <span class="tag">${String(i + 1).padStart(2, "0")}</span>
-      <span class="play"></span>
-    </div>
+    <div class="thumb">${media}<span class="play"></span></div>
     <h3>${v.title}</h3>
     <p>${v.by}</p>`;
-  if (v.type === "yt") thumbFallback(card.querySelector("img"), v.id);
+  if (v.type !== "ig") thumbFallback(card.querySelector("img"), v.id, names);
   card.tabIndex = 0;
   card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `Play ${v.title}`);
+  card.setAttribute("aria-label", `Play ${v.title}, ${v.by}`);
   card.addEventListener("click", () => openVideo(v));
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVideo(v); }
   });
-  grid.appendChild(card);
+  return card;
+}
+document.querySelectorAll("[data-videos]").forEach((grid) => {
+  const all = grid.dataset.videos === "all";
+  VIDEOS.filter((v) => all || v.featured).forEach((v) => grid.appendChild(videoCard(v, all)));
 });
 
-/* ---------- on-set photo wall ---------- */
-const wall = document.getElementById("wall");
-PHOTOS.forEach((p, i) => {
-  const btn = document.createElement("button");
-  btn.className = "shot reveal" + (p.tall ? " tall" : "") + (p.wide ? " wide" : "");
-  btn.setAttribute("aria-label", `View photo: ${p.alt}`);
-  btn.innerHTML = `<img src="${p.src}" alt="${p.alt}" loading="lazy">`;
-  btn.addEventListener("click", () => openPhoto(i));
-  wall.appendChild(btn);
+/* ---------- portfolio filter ---------- */
+const filters = document.getElementById("filters");
+if (filters) {
+  const buttons = [...filters.querySelectorAll("button")];
+  buttons.forEach((b) => {
+    const kind = b.dataset.kind;
+    const count = VIDEOS.filter((v) => v.kind.includes(kind)).length;
+    b.insertAdjacentHTML("beforeend", ` <sup>${count}</sup>`);
+    b.addEventListener("click", () => {
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll(".compact .card").forEach((c) => { c.hidden = !c.dataset.kind.includes(kind); });
+    });
+  });
+}
+
+/* ---------- photos: every .shot on the page opens in the viewer ---------- */
+const shots = [...document.querySelectorAll(".shot")];
+const SLIDES = shots.map((s) => {
+  const img = s.querySelector("img");
+  return { src: img.getAttribute("src"), alt: img.alt };
 });
-// the big philosophy photo joins the same viewer as the last slide
-const whoImg = document.getElementById("whoImg");
-const whoPhoto = whoImg.querySelector("img");
-const SLIDES = [...PHOTOS, { src: whoPhoto.getAttribute("src"), alt: whoPhoto.alt }];
-whoImg.addEventListener("click", () => openPhoto(SLIDES.length - 1));
+shots.forEach((s, i) => s.addEventListener("click", () => openPhoto(i)));
 
 /* ---------- modal: videos and photos ---------- */
 const modal = document.getElementById("modal");
@@ -145,9 +177,9 @@ function showModal() {
 }
 function openVideo(v) {
   const src =
-    v.type === "yt"
-      ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`
-      : `https://www.instagram.com/reel/${v.id}/embed`;
+    v.type === "ig"
+      ? `https://www.instagram.com/reel/${v.id}/embed`
+      : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
   slide = -1;
   modal.classList.remove("photos");
   frame.className = "modal-frame" + (v.type === "ig" ? " vertical" : "");
@@ -200,80 +232,67 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-/* ---------- counters ---------- */
-const countIO = new IntersectionObserver((entries) => entries.forEach((en) => {
-  if (!en.isIntersecting) return;
-  const el = en.target, to = +el.dataset.to, t0 = performance.now(), dur = 1600;
-  const step = (t) => {
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-  countIO.unobserve(el);
-}), { threshold: 0.6 });
-document.querySelectorAll(".count").forEach((el) => countIO.observe(el));
+/* ---------- philosophy: scenes light up word by word, one at a time ---------- */
+const stage = document.getElementById("stage");
+const scenes = stage ? [...stage.querySelectorAll(".scene")].map((el) => {
+  const p = el.querySelector("p");
+  p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+  return { el, words: [...p.querySelectorAll(".w")] };
+}) : [];
 
-/* ---------- quote: split into words ---------- */
-const quote = document.getElementById("quote");
-quote.querySelectorAll("p").forEach((line) => {
-  line.innerHTML = line.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
-});
-const words = [...quote.querySelectorAll(".w")];
-
-/* ---------- floating images in the voice section ---------- */
-const floaters = document.getElementById("floaters");
 const FLOAT = [
-  // [photo number, left %, start top %, width vw, speed]
-  [3, 3, 75, 22, 1.2], [15, 76, 60, 17, 0.9], [8, 36, 110, 18, 1.5],
-  [6, 74, 130, 22, 1.1], [14, 4, 150, 16, 1.3], [10, 54, 175, 18, 1.6],
+  // [photo number, portrait?, left %, start top %, width vw, speed]
+  [16, 0, 4, 70, 24, 1], [15, 1, 77, 110, 17, 0.9], [2, 0, 34, 165, 22, 1.15],
+  [12, 1, 6, 205, 16, 0.95], [7, 0, 70, 235, 24, 1.05], [1, 1, 40, 300, 16, 1.1],
+  [14, 0, 3, 325, 25, 1], [9, 1, 78, 345, 16, 1.05],
 ];
-const floatEls = FLOAT.map(([n, left, top, w, speed]) => {
+const floatEls = stage ? FLOAT.map(([n, tall, left, top, w, speed]) => {
   const img = document.createElement("img");
-  const photo = PHOTOS.find((p) => p.n === n);
-  img.src = photo.src;
+  img.src = `assets/${n}.jpeg`;
   img.alt = "";
-  img.style.left = left + "%";
-  img.style.top = top + "%";
-  img.style.width = `clamp(120px, ${w}vw, 360px)`;
-  img.style.aspectRatio = photo.tall ? "3 / 4" : "4 / 3";
-  floaters.appendChild(img);
+  img.loading = "lazy";
+  img.style.cssText = `left:${left}%;top:${top}%;width:clamp(120px,${w}vw,380px);aspect-ratio:${tall ? "3/4" : "4/3"}`;
+  document.getElementById("floaters").appendChild(img);
   return { img, speed };
-});
+}) : [];
 
 /* ---------- scroll-driven effects ---------- */
-const heroImg = document.querySelector(".hero-cover img");
-const stage = document.getElementById("voiceStage");
+const coverImg = document.querySelector(".hero-cover img");
+const uncrop = document.querySelector("[data-uncrop]");
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
 function onScroll() {
   const vh = innerHeight;
 
-  // hero cover parallax
-  const hr = heroImg.parentElement.getBoundingClientRect();
-  if (hr.bottom > 0 && hr.top < vh) {
-    const p = (vh - hr.top) / (vh + hr.height);
-    heroImg.style.transform = `translateY(${-p * 13}%)`;
+  // cover drifts slower than the page
+  const cr = coverImg.parentElement.getBoundingClientRect();
+  if (cr.bottom > 0 && cr.top < vh) {
+    coverImg.style.transform = `translateY(${-7 * clamp01((vh - cr.top) / (vh + cr.height))}%)`;
   }
 
-  // "who" image un-crops as it enters
-  const wr = whoImg.getBoundingClientRect();
-  const wp = clamp01((vh - wr.top) / (vh * 0.9));
-  const inset = 12 * (1 - wp);
-  whoImg.style.clipPath = `inset(${inset}% ${inset}% round 28px)`;
+  // wide photo opens to full bleed as it enters
+  const ur = uncrop.getBoundingClientRect();
+  const cut = 1 - clamp01((vh - ur.top) / (vh * 0.9));
+  uncrop.style.clipPath = `inset(${8 * cut}% ${16 * cut}%)`;
 
-  // quote words light up + floaters drift upward
+  // scenes
   const sr = stage.getBoundingClientRect();
+  if (sr.bottom < 0 || sr.top > vh) return;
   const sp = clamp01(-sr.top / (sr.height - vh));
-  const lit = sp * 1.15 * words.length;
-  words.forEach((w, i) => {
-    w.classList.toggle("on", i < lit - 2);
-    w.classList.toggle("half", i >= lit - 2 && i < lit);
+  scenes.forEach(({ el, words }, i) => {
+    const t = sp * scenes.length - i;  // 0 → 1 while this scene is on
+    const fadeIn = i === 0 ? 1 : clamp01(t / 0.14);
+    const fadeOut = i === scenes.length - 1 ? 1 : clamp01((1 - t) / 0.12);
+    el.style.opacity = Math.min(fadeIn, fadeOut);
+    const lit = clamp01((t - 0.06) / 0.6) * (words.length + 1);
+    words.forEach((w, k) => w.classList.toggle("on", k + 1 <= lit));
   });
   floatEls.forEach(({ img, speed }) => {
-    img.style.transform = `translateY(${-sp * 190 * speed}vh)`;
+    img.style.transform = `translateY(${-sp * 400 * speed}vh)`;
   });
 }
-addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", onScroll);
-onScroll();
+if (stage) {
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+}
