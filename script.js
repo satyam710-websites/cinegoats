@@ -2,7 +2,7 @@
    MTF — edit these to update the site
    ===================================================== */
 const CONFIG = {
-  email: "",  // TODO: contact email. While this is empty, "Get in touch" opens Instagram instead.
+  email: "rishabhpandey2302@gmail.com",  // if emptied, "Get in touch" opens Instagram instead
   instagram: "https://www.instagram.com/morethanfilmsmtf",
   timezone: "Asia/Kolkata",
 };
@@ -15,19 +15,19 @@ const VIDEOS = [
   { id: "i8GxFcE-1XE", featured: true, kind: "music", title: "Aabhaari Hoon", by: "Vichaar" },
   { id: "0SqNxWSdX94", featured: true, kind: "music", title: "Sab Set Hai", by: "Raga x Panther" },
   { id: "U7AdDdqJWUg", featured: true, kind: "music", title: "Marz", by: "Abir · T-Series" },
-  { id: "4h5TjHP_ZMs", featured: true, kind: "music", title: "Ben 10", by: "Flyboy S ft. Boyblanck" },
   { id: "ctJmboUzD9o", featured: true, kind: "music", title: "Mudda", by: "Yung Sammy ft. Seedhe Maut · Desi Trill" },
   { id: "yKy3Vzn8mek", featured: true, kind: "music", title: "Ghost", by: "Young Aytee x Ikka" },
-  { id: "zORpq5D_FbI", featured: true, kind: "music brand", title: "India Leads The World", by: "UPES" },
   { id: "C8TqGcWpWok", featured: true, kind: "music", title: "Mr. Rambo", by: "Yung Sammy · Desi Trill" },
   { id: "g6jL-W_wUoE", featured: true, kind: "music", title: "Blow Up", by: "Vichaar" },
   { id: "H_mvN6jMvhQ", featured: true, kind: "music", title: "Kato", by: "Deepa Kaler" },
   { id: "wHB-ohWbs1k", featured: true, kind: "music", title: "Filam", by: "Raga x Siyaahi x izer x Akbr x Rakht" },
   { id: "zQUnZPSDm6c", featured: true, kind: "music", title: "Hua", by: "Jubin Nautiyal" },
+  { id: "4h5TjHP_ZMs", featured: true, kind: "music", title: "Ben 10", by: "Flyboy S ft. Boyblanck" },
 
   { id: "BdQ7PKhbJ2M", kind: "music", title: "Dard-E-Dil", by: "Panther · Sony Music India" },
   { id: "NNwZnzrzj6E", kind: "music", title: "Road Rash", by: "Vichaar ft. Chauhan G" },
   { id: "Mji5cPEaqQA", kind: "music", title: "Bairiya", by: "Kushagra · UR Debut" },
+  { id: "zORpq5D_FbI", featured: true, kind: "music brand", title: "India Leads The World", by: "UPES" },
   { id: "6XGPA8iGC9Y", kind: "music", title: "Desi Trill (Remix)", by: "DJ Lyan ft. Chip, Malkit Singh & Yung Sammy" },
   { id: "30QNzAMrenE", kind: "music", title: "Mehndi", by: "MEMBA x Tisoki x Yung Sammy" },
   { id: "8iT6Uo8XOIs", kind: "music", title: "Ambitions", by: "Tansen x Urban Poet" },
@@ -59,12 +59,6 @@ const VIDEOS = [
   { id: "HfH15PbfD9Y", kind: "brand", title: "Meet the Experts: Dr. Padma Venkat", by: "UPES" },
   { id: "4We4eTX5kvs", kind: "brand", title: "Resilience and Leadership", by: "UPES" },
   { id: "TApgcyhLpkY", kind: "brand", title: "Mother's Day Film", by: "Homefoil" },
-
-  { id: "2MomCbsf2Rc", kind: "music", title: "Art Samajh Aata Nahi", by: "Ikka, Sez on the Beat" },
-  { id: "NS9C13SOfuk", kind: "music", title: "Ratan Tata", by: "Flyboy S & Wamp" },
-  { id: "1IJ3tD-Iils", kind: "music", title: "2026 Flow", by: "Young Aytee" },
-  { id: "e0F-du2hKC4", kind: "music", title: "Suno Mujhe Kahin Aur Le Chalo", by: "Sense - Mai Qala" },
-  { type: "ig", id: "DRj68aTiTG-", kind: "music", title: "Khoobsurat (Reel)", by: "Jubin Nautiyal" },
 ];
 
 /* ---------- clock ---------- */
@@ -148,6 +142,28 @@ if (filters) {
       document.querySelectorAll(".compact .card").forEach((c) => { c.hidden = !c.dataset.kind.includes(kind); });
     });
   });
+}
+
+/* ---------- poster row: arrows and counter on phones ---------- */
+const postersNav = document.getElementById("postersNav");
+if (postersNav) {
+  const row = document.querySelector(".posters");
+  const cards = [...row.children];
+  const [prev, next] = postersNav.querySelectorAll("button");
+  const label = postersNav.querySelector("span");
+  const middle = (el) => el.offsetLeft + el.offsetWidth / 2;
+  const current = () => {
+    const x = row.scrollLeft + middle(row);
+    return cards.reduce((best, c, i) => (Math.abs(middle(c) - x) < Math.abs(middle(cards[best]) - x) ? i : best), 0);
+  };
+  // past either end it wraps round to the other
+  const step = (d) => {
+    const card = cards[(current() + d + cards.length) % cards.length];
+    row.scrollTo({ left: middle(card) - middle(row), behavior: "smooth" });
+  };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  row.addEventListener("scroll", () => { label.textContent = `${current() + 1} / ${cards.length}`; }, { passive: true });
 }
 
 /* ---------- photos: every .shot on the page opens in the viewer ---------- */
@@ -258,7 +274,6 @@ const floatEls = stage ? FLOAT.map(([n, tall, left, top, w, speed]) => {
 
 /* ---------- scroll-driven effects ---------- */
 const coverImg = document.querySelector(".hero-cover img");
-const uncrop = document.querySelector("[data-uncrop]");
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
 function onScroll() {
@@ -269,11 +284,6 @@ function onScroll() {
   if (cr.bottom > 0 && cr.top < vh) {
     coverImg.style.transform = `translateY(${-7 * clamp01((vh - cr.top) / (vh + cr.height))}%)`;
   }
-
-  // wide photo opens to full bleed as it enters
-  const ur = uncrop.getBoundingClientRect();
-  const cut = 1 - clamp01((vh - ur.top) / (vh * 0.9));
-  uncrop.style.clipPath = `inset(${8 * cut}% ${16 * cut}%)`;
 
   // scenes
   const sr = stage.getBoundingClientRect();

@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 11px; letter-spacing: .12em;
 }
 .brand { display: flex; align-items: center; gap: 18px; }
-.brand svg { display: block; height: 24px; width: auto; }
+.mtf { display: block; font-family: var(--display); font-weight: 900; font-variation-settings: "opsz" 11; font-size: 44px; letter-spacing: .02em; line-height: 1; }
 .clock { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.25); white-space: nowrap; font-weight: 300; font-variant-numeric: tabular-nums; }
 .header .pill { justify-self: end; }
 
@@ -68,20 +68,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pill-white { background: #fff; color: #000; padding: 18px 32px; }
 .pill-white:hover { background: transparent; color: #fff; }
 
-/* clapperboard menu button */
-.menu-btn { width: 48px; height: 48px; display: grid; place-items: center; }
-.menu-btn svg { width: 38px; height: 41px; overflow: visible; }
-.slate, .bar { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
-.stick { transform-origin: 3.5px 11px; transform: rotate(-19deg); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-.stick rect { fill: #fff; }
-.stick path { fill: #000; }
-.bar { transform-origin: 18px 21.75px; transition: transform .4s .08s cubic-bezier(.7,0,.2,1); }
-@media (hover: hover) { .menu-btn:hover .stick { transform: rotate(-28deg); } }
-.menu-open .menu-btn .stick { transform: rotate(0); transition: transform .16s cubic-bezier(.6,0,1,.6); }
-.menu-open .b1 { transform: translateY(2.75px) rotate(45deg) scaleX(.85); }
-.menu-open .b2 { transform: translateY(-2.75px) rotate(-45deg) scaleX(.85); }
-.menu-open .menu-btn svg { animation: clap .3s .14s; }
-@keyframes clap { 30% { transform: translateY(2px); } 60% { transform: translateY(-1px); } }
+/* four-dot menu button: turns a quarter when the menu is open */
+.menu-btn {
+  width: 48px; height: 48px; padding: 12px;
+  border-radius: 50%;
+  display: grid; grid-template-columns: 1fr 1fr; place-items: center; gap: 4px;
+  transition: transform .5s cubic-bezier(.7,0,.2,1), background .3s;
+}
+.menu-btn span { width: 6px; height: 6px; background: #fff; border-radius: 1px; }
+@media (hover: hover) { .menu-btn:hover { background: #fff; } .menu-btn:hover span { background: #000; } }
+.menu-open .menu-btn { transform: rotate(45deg); }
 
 /* ---------- menu overlay ---------- */
 .menu {
@@ -101,7 +97,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .menu a:hover { color: #fff; transform: translateX(8px); }
 
 /* ---------- film perforations (from the logo) ---------- */
-.perfs { --w: 71px; height: 27px; overflow: hidden; }
+.perfs { --w: 71px; height: 27px; overflow: hidden; opacity: .3; }
 .perfs::before {
   content: ""; display: block; height: 100%; width: calc(100% + var(--w));
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='71' height='27'%3E%3Crect x='19' width='33' height='27' rx='6' fill='%23fff'/%3E%3C/svg%3E") 0 0 / var(--w) 100% repeat-x;
@@ -117,15 +113,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-mark { padding: 0 var(--pad); text-align: center; }
 .chrome {
   display: block; margin: 0 auto; overflow: visible;
-  width: min(100%, 72vh); height: auto;
+  width: min(100%, 104vh); height: auto;
+  font: 900 100px var(--display); font-variation-settings: "opsz" 11;
   filter: drop-shadow(0 0 34px rgba(255, 255, 255, .12));
 }
-.letters use { animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; }
-.letters use:nth-child(2) { animation-delay: .12s; }
-.letters use:nth-child(3) { animation-delay: .24s; }
+.letters text { animation: rise 1.4s cubic-bezier(.2,.8,.2,1) both; }
+.letters text:nth-child(2) { animation-delay: .12s; }
+.letters text:nth-child(3) { animation-delay: .24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
 .glint { animation: glint 7s 1.6s ease-in-out infinite; }
-@keyframes glint { 0% { transform: skewX(-14deg) translateX(0); } 45%, 100% { transform: skewX(-14deg) translateX(620px); } }
+@keyframes glint { 0% { transform: skewX(-14deg) translateX(0); } 45%, 100% { transform: skewX(-14deg) translateX(420px); } }
 .hero h1 {
   margin-top: 40px; font-family: var(--display); font-weight: 500; text-wrap: balance;
   font-size: clamp(30px, min(8vw, 6.4vh), 60px); letter-spacing: -.015em; line-height: 1.08;
@@ -161,8 +158,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (hover: hover) { .shot:hover img { transform: scale(1.03); } }
 
 /* ---------- 02 about ---------- */
-.wideframe { clip-path: inset(8% 16%); }
-.wideframe .shot { width: 100%; aspect-ratio: 2.2; }
+.posters { display: flex; gap: 14px; max-width: 1080px; margin-inline: auto; padding: 0 var(--pad); }
+.posters .shot { flex: 1 1 0; min-width: 0; aspect-ratio: 4 / 5; }
+.posters-nav { display: none; }
 .split { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 8vw, 140px); align-items: center; }
 .split .shot { aspect-ratio: 3 / 4; }
 .split .copy { margin-top: 36px; }
@@ -299,6 +297,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contact > .copy { margin-left: auto; margin-right: auto; padding: 0 var(--pad); }
 .contact > .huge { max-width: 11em; margin: 0 auto; }
 .contact .pill-white { margin-top: 48px; }
+.call { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 32px; }
+.call a { padding: 8px 4px; font-size: 16px; white-space: nowrap; }
+.call a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .contact-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
 .contact-card { width: clamp(190px, 20vw, 280px); }
 .contact-card img { width: 100%; height: auto; }
@@ -343,7 +344,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root { --beat: clamp(110px, 18vh, 160px); }
   .header { padding: 10px var(--pad); }
   .brand { gap: 12px; }
-  .brand svg { height: 20px; }
+  .mtf { font-size: 34px; }
   .clock { padding-left: 12px; letter-spacing: .06em; }
   .clock .dim { display: none; }
   .header .pill { padding: 11px 14px; font-size: 10px; letter-spacing: .1em; }
@@ -352,7 +353,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-cover { aspect-ratio: 4 / 5; margin-top: 40px; }
   .sec-head { font-size: 10px; letter-spacing: .12em; }
   .copy.right { margin-left: 0; padding: 0 var(--pad); }
-  .wideframe .shot { aspect-ratio: 1.15; }
+  /* posters: one centred at a time, neighbours peeking in, arrows below */
+  .posters { gap: 12px; padding: 0 19vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .posters::-webkit-scrollbar { display: none; }
+  .posters .shot { flex: 0 0 62vw; scroll-snap-align: center; }
+  .posters-nav { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 24px; font-size: 12px; font-weight: 300; font-variant-numeric: tabular-nums; }
+  .posters-nav button { width: 44px; height: 44px; border: 1px solid #fff; border-radius: 50%; font-size: 18px; }
+  .posters-nav button:active { background: #fff; color: #000; }
   .split { grid-template-columns: 1fr; gap: 56px; }
   .trio { grid-template-columns: 1fr; gap: 44px; }
   .work-title { flex-direction: column; align-items: flex-start; gap: 12px; }
