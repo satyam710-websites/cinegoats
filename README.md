@@ -1,4 +1,4 @@
-# CINEGOATS
+# MTF — More Than Films
 
 Static portfolio site (HTML/CSS/JS, no build step).
 
@@ -6,18 +6,16 @@ Static portfolio site (HTML/CSS/JS, no build step).
 - **Email / Instagram link** → `CONFIG` at the top of `script.js`
 - **Videos** → `VIDEOS` array in `script.js` (YouTube id or Instagram reel id)
 - **Text / stats** → `index.html`
-- **Photos** → `assets/`
+- **On-set photos** → `PHOTOS` array in `script.js` (files in `assets/`)
+- **Cover photo** → `assets/cover.jpeg`
+- **Logo** → `assets/logo.svg` (vector redraw of `logo.jpeg`)
 
-## Host on GitHub Pages
-1. Create a new repo on GitHub (e.g. `cinegoats`).
-2. Push this folder:
-   ```
-   git init
-   git add .
-   git commit -m "CINEGOATS site"
-   git branch -M main
-   git remote add origin https://github.com/<you>/cinegoats.git
-   git push -u origin main
-   ```
-3. Repo → **Settings → Pages** → Source: *Deploy from a branch*, Branch: `main` / `(root)` → Save.
-4. Site goes live at `https://<you>.github.io/cinegoats/` in a minute or two.
+## Preview locally
+```
+python -m http.server 5500
+```
+Then open http://localhost:5500
+
+## Publish
+Hosted on GitHub Pages from `main`. Commit and push; the site updates in a minute or two.
+If the site address changes, update the `og:image` URL in `index.html`.
